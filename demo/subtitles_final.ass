@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1600
+PlayResY: 1000
+ScaledBorderAndShadow: yes
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Microsoft YaHei,37,&H00F2F6FF,&H000000FF,&H0024201A,&H80000000,1,0,0,0,100,100,0.5,0,1,2.6,1.1,2,90,90,44,1
+Style: Small,Microsoft YaHei,24,&H00D6DDBB,&H000000FF,&H0024201A,&H80000000,0,0,0,0,100,100,1,0,1,1.5,0.6,7,34,34,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.20,0:00:06.68,Default,,0,0,0,,VisionTrust，把视觉分类、证据检索和声明核验，\N连成一条可信链路。
+Dialogue: 0,0:00:07.20,0:00:13.52,Default,,0,0,0,,载入演示任务：三类血细胞，十五张支持图像，\N再选六张待检图。
+Dialogue: 0,0:00:14.40,0:00:23.06,Default,,0,0,0,,运行推理。ResNet12 提取特征，原型网络判断为嗜碱性粒细胞，\N置信度百分之九十七点四。
+Dialogue: 0,0:00:24.00,0:00:32.10,Default,,0,0,0,,核验一致声明。类别一致，置信度充足，间隔清晰。\N系统给出：证据支持。
+Dialogue: 0,0:00:33.00,0:00:38.23,Default,,0,0,0,,换成另一个类别，声明与视觉预测冲突，\N被立即拦截。
+Dialogue: 0,0:00:38.80,0:00:44.13,Default,,0,0,0,,再声称可以直接确诊白血病。\N越界断言同样被拦截。
+Dialogue: 0,0:00:45.10,0:00:52.38,Default,,0,0,0,,从符号推理到大模型推理，再到检索增强与幻觉抑制，\N这是 VisionTrust 的证据闭环。

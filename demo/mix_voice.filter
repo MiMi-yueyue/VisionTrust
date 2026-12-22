@@ -1,0 +1,8 @@
+[0:a]aresample=44100,adelay=1200:all=1[a0];
+[1:a]aresample=44100,adelay=8200:all=1[a1];
+[2:a]aresample=44100,adelay=15400:all=1[a2];
+[3:a]aresample=44100,adelay=25000:all=1[a3];
+[4:a]aresample=44100,adelay=34000:all=1[a4];
+[5:a]aresample=44100,adelay=39800:all=1[a5];
+[6:a]aresample=44100,adelay=46100:all=1[a6];
+[a0][a1][a2][a3][a4][a5][a6]amix=inputs=7:duration=longest:dropout_transition=0:normalize=0,apad=pad_dur=1.2,afade=t=in:st=0:d=0.35,afade=t=out:st=53.2:d=1.0,loudnorm=I=-16:TP=-1.5:LRA=11[aout]

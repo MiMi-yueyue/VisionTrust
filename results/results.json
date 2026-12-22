@@ -1,0 +1,794 @@
+{
+  "meta": {
+    "dataset": "BloodMNIST (MedMNIST v2, 28x28, 8 类血液细胞)",
+    "base_classes": [0,1,2,3,4],
+    "novel_classes": [5,6,7],
+    "class_names": ["嗜碱性粒细胞","嗜酸性粒细胞","有核红细胞","未成熟粒细胞","淋巴细胞","单核细胞","中性粒细胞","血小板"],
+    "widths": [16,32,64,128],
+    "blocks": [1,2,2,2],
+    "train_episodes": 90,
+    "maml_episodes": 36,
+    "ce_steps": 130,
+    "eval_episodes": 300,
+    "threads": 22,
+    "quick": false,
+    "evalonly": true,
+    "java": "21.0.8",
+    "os": "Windows 11 amd64",
+    "cores": 24,
+    "timestamp": "2026-11-29T16:06:22.332421400"
+  },
+  "training": {},
+  "main": [
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8644,
+      "std": 0.0507,
+      "ci95": 0.0057,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8624,
+      "std": 0.0511,
+      "ci95": 0.0058,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet",
+      "protocol": "P3_基类_干净",
+      "mean": 0.8615,
+      "std": 0.0492,
+      "ci95": 0.0056,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8761,
+      "std": 0.0469,
+      "ci95": 0.0053,
+      "episodes": 300,
+      "drift_ratio": 0.8382
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8629,
+      "std": 0.0507,
+      "ci95": 0.0057,
+      "episodes": 300,
+      "drift_ratio": 0.7125
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P3_基类_干净",
+      "mean": 0.8608,
+      "std": 0.0486,
+      "ci95": 0.0055,
+      "episodes": 300,
+      "drift_ratio": 0.9841
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.869,
+      "std": 0.0509,
+      "ci95": 0.0058,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8588,
+      "std": 0.0507,
+      "ci95": 0.0057,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.8665,
+      "std": 0.0482,
+      "ci95": 0.0055,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8778,
+      "std": 0.0476,
+      "ci95": 0.0054,
+      "episodes": 300,
+      "drift_ratio": 0.8382
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8604,
+      "std": 0.0501,
+      "ci95": 0.0057,
+      "episodes": 300,
+      "drift_ratio": 0.7125
+    },
+    {
+      "backbone": "ce",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.8647,
+      "std": 0.0493,
+      "ci95": 0.0056,
+      "episodes": 300,
+      "drift_ratio": 0.9841
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8156,
+      "std": 0.0622,
+      "ci95": 0.007,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8254,
+      "std": 0.059,
+      "ci95": 0.0067,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6899,
+      "std": 0.0673,
+      "ci95": 0.0076,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8389,
+      "std": 0.0607,
+      "ci95": 0.0069,
+      "episodes": 300,
+      "drift_ratio": 0.9741
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8487,
+      "std": 0.0543,
+      "ci95": 0.0061,
+      "episodes": 300,
+      "drift_ratio": 0.868
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6945,
+      "std": 0.0657,
+      "ci95": 0.0074,
+      "episodes": 300,
+      "drift_ratio": 1.0022
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8162,
+      "std": 0.0709,
+      "ci95": 0.008,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8277,
+      "std": 0.058,
+      "ci95": 0.0066,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6875,
+      "std": 0.0693,
+      "ci95": 0.0078,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8246,
+      "std": 0.069,
+      "ci95": 0.0078,
+      "episodes": 300,
+      "drift_ratio": 0.9741
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8499,
+      "std": 0.0578,
+      "ci95": 0.0065,
+      "episodes": 300,
+      "drift_ratio": 0.868
+    },
+    {
+      "backbone": "proto",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6919,
+      "std": 0.0685,
+      "ci95": 0.0078,
+      "episodes": 300,
+      "drift_ratio": 1.0022
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet",
+      "protocol": "P1_新类_干净",
+      "mean": 0.7923,
+      "std": 0.0598,
+      "ci95": 0.0068,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.6601,
+      "std": 0.0717,
+      "ci95": 0.0081,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet",
+      "protocol": "P3_基类_干净",
+      "mean": 0.5587,
+      "std": 0.0751,
+      "ci95": 0.0085,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8379,
+      "std": 0.0565,
+      "ci95": 0.0064,
+      "episodes": 300,
+      "drift_ratio": 0.9901
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.6948,
+      "std": 0.0715,
+      "ci95": 0.0081,
+      "episodes": 300,
+      "drift_ratio": 0.8256
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P3_基类_干净",
+      "mean": 0.5589,
+      "std": 0.0741,
+      "ci95": 0.0084,
+      "episodes": 300,
+      "drift_ratio": 0.948
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.7713,
+      "std": 0.0759,
+      "ci95": 0.0086,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.6353,
+      "std": 0.0759,
+      "ci95": 0.0086,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.5565,
+      "std": 0.0794,
+      "ci95": 0.009,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8335,
+      "std": 0.0599,
+      "ci95": 0.0068,
+      "episodes": 300,
+      "drift_ratio": 0.9901
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.666,
+      "std": 0.072,
+      "ci95": 0.0082,
+      "episodes": 300,
+      "drift_ratio": 0.8256
+    },
+    {
+      "backbone": "maml",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.5565,
+      "std": 0.0768,
+      "ci95": 0.0087,
+      "episodes": 300,
+      "drift_ratio": 0.948
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8529,
+      "std": 0.0582,
+      "ci95": 0.0066,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8504,
+      "std": 0.0526,
+      "ci95": 0.006,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet",
+      "protocol": "P3_基类_干净",
+      "mean": 0.698,
+      "std": 0.0651,
+      "ci95": 0.0074,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8651,
+      "std": 0.0569,
+      "ci95": 0.0064,
+      "episodes": 300,
+      "drift_ratio": 1.1304
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8554,
+      "std": 0.0557,
+      "ci95": 0.0063,
+      "episodes": 300,
+      "drift_ratio": 1.0414
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+MVC",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6987,
+      "std": 0.0649,
+      "ci95": 0.0073,
+      "episodes": 300,
+      "drift_ratio": 0.9697
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.857,
+      "std": 0.0575,
+      "ci95": 0.0065,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8536,
+      "std": 0.0505,
+      "ci95": 0.0057,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6957,
+      "std": 0.0654,
+      "ci95": 0.0074,
+      "episodes": 300,
+      "drift_ratio": 1.0
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8687,
+      "std": 0.057,
+      "ci95": 0.0065,
+      "episodes": 300,
+      "drift_ratio": 1.1304
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.863,
+      "std": 0.0546,
+      "ci95": 0.0062,
+      "episodes": 300,
+      "drift_ratio": 1.0414
+    },
+    {
+      "backbone": "ours",
+      "variant": "ProtoNet+MVC+PAU",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6975,
+      "std": 0.0658,
+      "ci95": 0.0075,
+      "episodes": 300,
+      "drift_ratio": 0.9697
+    }
+  ],
+  "probe": [
+    {
+      "backbone": "ce",
+      "protocol": "P1_新类_干净",
+      "mean": 0.9167,
+      "episodes": 150
+    },
+    {
+      "backbone": "ce",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8596,
+      "episodes": 150
+    },
+    {
+      "backbone": "ce",
+      "protocol": "P3_基类_干净",
+      "mean": 0.8204,
+      "episodes": 150
+    },
+    {
+      "backbone": "proto",
+      "protocol": "P1_新类_干净",
+      "mean": 0.879,
+      "episodes": 150
+    },
+    {
+      "backbone": "proto",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8579,
+      "episodes": 150
+    },
+    {
+      "backbone": "proto",
+      "protocol": "P3_基类_干净",
+      "mean": 0.69,
+      "episodes": 150
+    },
+    {
+      "backbone": "maml",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8566,
+      "episodes": 150
+    },
+    {
+      "backbone": "maml",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.7609,
+      "episodes": 150
+    },
+    {
+      "backbone": "maml",
+      "protocol": "P3_基类_干净",
+      "mean": 0.586,
+      "episodes": 150
+    },
+    {
+      "backbone": "ours",
+      "protocol": "P1_新类_干净",
+      "mean": 0.8908,
+      "episodes": 150
+    },
+    {
+      "backbone": "ours",
+      "protocol": "P2_新类_漂移",
+      "mean": 0.8766,
+      "episodes": 150
+    },
+    {
+      "backbone": "ours",
+      "protocol": "P3_基类_干净",
+      "mean": 0.6931,
+      "episodes": 150
+    }
+  ],
+  "ablation": [
+    {
+      "kind": "α",
+      "value": 0.0,
+      "variant": "MVC α=0.0",
+      "clean": 0.8668,
+      "shift": 0.8532,
+      "shift_ci95": 0.0091,
+      "episodes": 150
+    },
+    {
+      "kind": "α",
+      "value": 0.2,
+      "variant": "MVC α=0.2",
+      "clean": 0.8664,
+      "shift": 0.8532,
+      "shift_ci95": 0.0092,
+      "episodes": 150
+    },
+    {
+      "kind": "α",
+      "value": 0.4,
+      "variant": "MVC α=0.4",
+      "clean": 0.8658,
+      "shift": 0.8529,
+      "shift_ci95": 0.0092,
+      "episodes": 150
+    },
+    {
+      "kind": "α",
+      "value": 0.6,
+      "variant": "MVC α=0.6",
+      "clean": 0.865,
+      "shift": 0.8527,
+      "shift_ci95": 0.0093,
+      "episodes": 150
+    },
+    {
+      "kind": "α",
+      "value": 0.8,
+      "variant": "MVC α=0.8",
+      "clean": 0.863,
+      "shift": 0.8533,
+      "shift_ci95": 0.0093,
+      "episodes": 150
+    },
+    {
+      "kind": "α",
+      "value": 1.0,
+      "variant": "MVC α=1.0",
+      "clean": 0.8618,
+      "shift": 0.8533,
+      "shift_ci95": 0.0093,
+      "episodes": 150
+    },
+    {
+      "kind": "β",
+      "value": 0.0,
+      "variant": "MVC β=0.0",
+      "clean": 0.8684,
+      "shift": 0.8576,
+      "shift_ci95": 0.0094,
+      "episodes": 150
+    },
+    {
+      "kind": "β",
+      "value": 0.2,
+      "variant": "MVC β=0.2",
+      "clean": 0.8659,
+      "shift": 0.8533,
+      "shift_ci95": 0.0092,
+      "episodes": 150
+    },
+    {
+      "kind": "β",
+      "value": 0.4,
+      "variant": "MVC β=0.4",
+      "clean": 0.8636,
+      "shift": 0.852,
+      "shift_ci95": 0.0091,
+      "episodes": 150
+    },
+    {
+      "kind": "β",
+      "value": 0.6,
+      "variant": "MVC β=0.6",
+      "clean": 0.8613,
+      "shift": 0.8514,
+      "shift_ci95": 0.009,
+      "episodes": 150
+    },
+    {
+      "kind": "β",
+      "value": 1.0,
+      "variant": "MVC β=1.0",
+      "clean": 0.8597,
+      "shift": 0.8507,
+      "shift_ci95": 0.0087,
+      "episodes": 150
+    },
+    {
+      "kind": "PAU",
+      "value": 0.0,
+      "variant": "PAU 迭代=0",
+      "clean": 0.8658,
+      "shift": 0.8529,
+      "shift_ci95": 0.0092,
+      "episodes": 150
+    },
+    {
+      "kind": "PAU",
+      "value": 1.0,
+      "variant": "PAU 迭代=1",
+      "clean": 0.8667,
+      "shift": 0.8579,
+      "shift_ci95": 0.0088,
+      "episodes": 150
+    },
+    {
+      "kind": "PAU",
+      "value": 2.0,
+      "variant": "PAU 迭代=2",
+      "clean": 0.8683,
+      "shift": 0.8597,
+      "shift_ci95": 0.0086,
+      "episodes": 150
+    },
+    {
+      "kind": "PAU",
+      "value": 3.0,
+      "variant": "PAU 迭代=3",
+      "clean": 0.8676,
+      "shift": 0.8606,
+      "shift_ci95": 0.0085,
+      "episodes": 150
+    },
+    {
+      "kind": "PAU",
+      "value": 4.0,
+      "variant": "PAU 迭代=4",
+      "clean": 0.8692,
+      "shift": 0.8607,
+      "shift_ci95": 0.0085,
+      "episodes": 150
+    },
+    {
+      "kind": "PAUλ",
+      "value": 0.2,
+      "variant": "PAU λ=0.2",
+      "clean": 0.868,
+      "shift": 0.8563,
+      "shift_ci95": 0.0087,
+      "episodes": 150
+    },
+    {
+      "kind": "PAUλ",
+      "value": 0.4,
+      "variant": "PAU λ=0.4",
+      "clean": 0.8683,
+      "shift": 0.8597,
+      "shift_ci95": 0.0086,
+      "episodes": 150
+    },
+    {
+      "kind": "PAUλ",
+      "value": 0.6,
+      "variant": "PAU λ=0.6",
+      "clean": 0.8696,
+      "shift": 0.8615,
+      "shift_ci95": 0.0084,
+      "episodes": 150
+    },
+    {
+      "kind": "PAUλ",
+      "value": 0.8,
+      "variant": "PAU λ=0.8",
+      "clean": 0.868,
+      "shift": 0.8618,
+      "shift_ci95": 0.0085,
+      "episodes": 150
+    },
+    {
+      "kind": "PAUλ",
+      "value": 1.0,
+      "variant": "PAU λ=1.0",
+      "clean": 0.8679,
+      "shift": 0.8609,
+      "shift_ci95": 0.0086,
+      "episodes": 150
+    },
+    {
+      "kind": "perDim",
+      "value": 1.0,
+      "variant": "逐维校准",
+      "clean": 0.8799,
+      "shift": 0.8732,
+      "shift_ci95": 0.0083,
+      "episodes": 150
+    }
+  ],
+  "drift": {
+    "ce": {
+      "novel_scale_ratio": 0.8363371297717095
+    },
+    "proto": {
+      "novel_scale_ratio": 0.9625576063990593
+    },
+    "maml": {
+      "novel_scale_ratio": 0.9936094373464585
+    },
+    "ours": {
+      "novel_scale_ratio": 1.1294525772333146
+    }
+  },
+  "elapsed_sec": 310.538,
+  "evalonly": true
+}

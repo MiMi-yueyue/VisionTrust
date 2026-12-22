@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f3eb;font-family:"Microsoft YaHei","Segoe UI",sans-serif;color:#15333a}
+.fig{width:1500px;background:#f6f3eb;padding:44px 48px 38px;position:relative;overflow:hidden}
+.fig:before{content:"";position:absolute;right:-130px;top:-170px;width:420px;height:420px;border-radius:50%;border:1px solid #dce0d3;box-shadow:0 0 0 32px rgba(212,222,208,.22),0 0 0 64px rgba(212,222,208,.12)}
+.eyebrow{font-size:15px;letter-spacing:3px;color:#a78f6f;font-weight:700;margin-bottom:8px}
+.h{font-family:"SimSun","Songti SC",serif;font-size:38px;font-weight:700;margin:0 0 12px;letter-spacing:.5px}
+.h em{font-style:normal;color:#c55f46}
+.small{font-size:16px;color:#7e8e89;margin:0}
+.rule{height:1px;background:#ded7c8;margin:22px 0}
+/* fig1 */
+.timeline{display:flex;gap:20px;align-items:stretch;margin-top:30px;position:relative}
+.timeline:before{content:"";position:absolute;left:0;right:0;top:58px;height:2px;background:#c9d5cc}
+.era{flex:1;position:relative;padding-top:108px}
+.dot{position:absolute;top:48px;left:25px;width:22px;height:22px;border-radius:50%;background:#f6f3eb;border:5px solid #0c7c77;z-index:1}
+.era:nth-child(2) .dot{border-color:#5e83a0}.era:nth-child(3) .dot{border-color:#b88732}.era:nth-child(4) .dot{border-color:#c95f47}
+.era .no{position:absolute;left:0;top:0;font:700 23px Georgia,serif;color:#b9ab91;letter-spacing:2px}
+.era .yr{position:absolute;left:0;top:83px;font:700 17px Georgia,serif;color:#7f8e85;letter-spacing:.6px}
+.card{background:#fffdf8;border:1px solid #dbd4c4;border-radius:14px;padding:22px 22px 20px;min-height:310px;box-shadow:0 10px 30px rgba(34,51,48,.05)}
+.era:last-child .card{background:linear-gradient(150deg,#eef6ee,#fbfaf0);border-color:#aec8b3}
+.card h3{font-family:"SimSun","Songti SC",serif;font-size:27px;margin:0 0 2px}
+.card .en{font-size:12px;letter-spacing:1.5px;color:#a28e72;margin-bottom:15px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
+.chips span{font-size:13px;border:1px solid #dcd5c4;background:#faf7ed;border-radius:5px;padding:5px 8px;color:#6e7b70}
+.card p{font-size:15px;line-height:1.75;color:#667a74;margin:0}
+.factors{display:flex;gap:0;border-top:1px solid #e0dacc;margin-top:24px;padding-top:18px}
+.factors div{flex:1;padding:0 17px;border-left:1px solid #ded7c8}
+.factors div:first-child{border-left:0;padding-left:0}
+.factors b{display:block;font-size:16px;color:#194f52;margin-bottom:3px}.factors small{font-size:13px;color:#8b968d}
+/* fig2 */
+.f2grid{display:grid;grid-template-columns:1.06fr .94fr;gap:22px;margin-top:23px}
+.axis{display:flex;align-items:center;background:#fffdf8;border:1px solid #dbd4c4;border-radius:11px;padding:14px 16px;margin-bottom:10px;min-height:96px}
+.axis .label{width:145px;border-right:1px solid #e4ddcf;margin-right:15px}
+.axis .label b{font:700 27px Georgia,serif;color:#0b7773;display:block;line-height:1.05}
+.axis .label span{font-size:15px;font-weight:700}
+.axis .vals{display:flex;flex-wrap:wrap;gap:7px}
+.axis .vals span{font-size:14px;border:1px solid #d9d4c2;background:#f7f4e9;border-radius:99px;padding:6px 11px;color:#556d67}
+.axis:nth-child(2) .label b{color:#60839d}.axis:nth-child(3) .label b{color:#b3832e}.axis:nth-child(4) .label b{color:#c65d46}
+.flowcard{background:#11383d;border-radius:15px;padding:22px 22px 18px;color:#eae6d5}
+.flowcard .fc-head{font-size:13px;letter-spacing:2px;color:#d6c48c;font-weight:700;margin-bottom:12px}
+.flow{display:flex;flex-direction:column;gap:0}
+.stepbox{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:13px}
+.stepbox:before{content:"";position:absolute;left:15px;top:33px;bottom:0;width:1px;background:rgba(211,222,204,.26)}
+.stepbox:last-child:before{display:none}
+.stepbox .n{width:31px;height:31px;flex:0 0 auto;border-radius:50%;border:1px solid rgba(229,210,150,.6);display:flex;align-items:center;justify-content:center;font:16px Georgia,serif;color:#e3cb8c}
+.stepbox b{font-size:17px;display:block;color:#f1eddd}.stepbox small{font-size:13px;color:#91ada5;line-height:1.5;display:block;margin-top:2px}
+.footnote{font-size:13px;color:#9e9988;margin-top:15px;display:flex;justify-content:space-between}
+/* fig3 */
+.arch{display:grid;grid-template-columns:250px 1fr 250px;gap:16px;margin-top:25px;align-items:stretch}
+.acol{border-radius:13px;padding:18px 17px;border:1px solid #dcd5c6;background:#fffdf8}
+.acol.dark{background:#11383d;border-color:#16484c;color:#eee9d8}
+.acol.dark .ah{color:#d6c48c}.acol.dark p{color:#a4bbb4}.acol.dark .item{background:rgba(255,255,255,.075);border-color:rgba(255,255,255,.15);color:#cfddd4}.acol.dark .item b{color:#f4efde}.acol.dark .item small{color:#a7beb5}
+.acol .ah{font-size:12px;letter-spacing:1.8px;font-weight:700;color:#9d8b6e;margin-bottom:12px}
+.acol h3{font-family:"SimSun","Songti SC",serif;font-size:24px;margin:0 0 5px}
+.acol p{font-size:13px;line-height:1.65;color:#77857e;margin:0 0 10px}
+.item{border:1px solid #e0d9ca;background:#faf7ed;border-radius:8px;padding:9px 10px;margin-top:7px;font-size:14px;color:#526d68}
+.item b{color:#174e51;font-size:14px}.item small{display:block;color:#8a9084;font-size:12px;margin-top:2px}
+.mid{display:flex;flex-direction:column;gap:10px}
+.midhead{display:flex;align-items:center;justify-content:space-between;background:#e7f0e9;border:1px solid #bfd4c4;border-radius:10px;padding:10px 16px}
+.midhead b{font-size:15px;color:#155252}.midhead span{font-size:12px;color:#689181;letter-spacing:1px}
+.midrow{display:grid;grid-template-columns:1fr 28px 1.1fr;gap:0;align-items:stretch}
+.midrow .arrow{display:flex;align-items:center;justify-content:center;color:#b29a72;font-size:22px}
+.box2{background:#fffdf8;border:1px solid #dbd4c4;border-radius:10px;padding:12px 13px}
+.box2 h4{margin:0 0 4px;font-size:15px;color:#1f5557}.box2 p{margin:0;font-size:13px;color:#7d8981;line-height:1.55}
+.box2.visual{border-left:4px solid #0b7773}.box2.retrieval{border-left:4px solid #b6852f}.box2.verify{border-left:4px solid #cf6049}
+.flowarrow{text-align:center;color:#b29a72;font-size:22px;line-height:1;margin:-2px 0}
+.api{border-radius:9px;background:#eef2e8;border:1px dashed #a5bdab;padding:8px 12px;font-size:13px;color:#42675f;text-align:center;margin-top:2px}
+.outputs{display:flex;flex-direction:column;gap:7px}
+.output{border:1px solid #e1dacb;background:#faf7ed;border-radius:8px;padding:8px 10px;font-size:13px;color:#526d68}
+.output b{display:block;font-size:13px;color:#164c50}.output.good{background:#edf5ee;border-color:#bcd5c4}.output.bad{background:#fbede7;border-color:#e6bead}
+.nocloud{display:inline-block;margin-top:8px;font-size:12px;border:1px solid #abc3af;border-radius:99px;padding:4px 9px;color:#3e7461}
+/* fig4/5 handled by screenshots */
+</style></head><body>
+<div class="fig" id="fig1">
+  <div class="eyebrow">01 / FOUR-STAGE EVOLUTION</div>
+  <div class="h">从<b>符号规则</b>到<em>证据闭环</em></div>
+  <p class="small">技术主线：每一阶段提升一种能力，也暴露新的可信性缺口</p>
+  <div class="timeline">
+    <div class="era"><div class="no">STAGE I</div><div class="dot"></div><div class="yr">1950s — 1990s</div><div class="card"><h3>符号推理</h3><div class="en">SYMBOLIC REASONING</div><p>规则、逻辑与搜索把知识显式写出；可组合、可追溯，但难以覆盖真实世界的噪声与常识。</p><div class="chips"><span>Logic Theorist</span><span>STRIPS</span><span>专家系统</span><span>知识图谱</span></div></div></div>
+    <div class="era"><div class="no">STAGE II</div><div class="dot"></div><div class="yr">1980s — 2010s</div><div class="card"><h3>神经推理</h3><div class="en">NEURAL &amp; NEURO-SYMBOLIC</div><p>分布式表示让感知端到端学习；图网络、关系网络与神经符号方法重新引入结构化推理。</p><div class="chips"><span>深度学习</span><span>GNN</span><span>关系网络</span><span>NS-VQA</span><span>NS-CL</span></div></div></div>
+    <div class="era"><div class="no">STAGE III</div><div class="dot"></div><div class="yr">2020s</div><div class="card"><h3>大模型推理</h3><div class="en">LLM REASONING</div><p>思维链、自洽采样、搜索与工具调用把推理外化到上下文；流畅的文本不等于忠实的证明。</p><div class="chips"><span>Transformer</span><span>Chain-of-Thought</span><span>ReAct</span><span>Tree of Thoughts</span></div></div></div>
+    <div class="era"><div class="no">STAGE IV</div><div class="dot"></div><div class="yr">2020s — NOW</div><div class="card"><h3>检索增强与幻觉抑制</h3><div class="en">RAG &amp; FAITHFULNESS</div><p>把参数记忆与外部证据、引用、校准、拒答和事后核验结合，形成可检查的证据闭环；检索噪声仍需治理。</p><div class="chips"><span>RAG</span><span>Self-RAG</span><span>GraphRAG</span><span>CoVe</span><span>Calibration</span></div></div></div>
+  </div>
+  <div class="factors"><div><b>知识显式程度 →</b><small>由规则与图谱，逐步转向参数与检索的混合</small></div><div><b>感知可微程度 →</b><small>由离散符号，发展为端到端分布式表示</small></div><div><b>验证负担 →</b><small>验证对象从证明步骤扩展到整个生成与证据系统</small></div></div>
+</div>
+
+<div class="fig" id="fig2" style="display:none">
+  <div class="eyebrow">02 / ONE TAXONOMY, FIVE AUDITS</div>
+  <div class="h">四维坐标 <span style="font-family:Georgia,serif;font-size:29px;color:#9f8c6f">M = ( R , I , K , V )</span> 与可信流程</div>
+  <p class="small">同一坐标既能描述符号系统、神经方法、大模型，也能描述一个可运行的小型视觉系统</p>
+  <div class="f2grid">
+    <div>
+      <div class="axis"><div class="label"><b>R</b><span>表示层</span></div><div class="vals"><span>离散符号 / 规则</span><span>分布式向量</span><span>神经符号混合</span><span>视觉嵌入 + 场景图</span></div></div>
+      <div class="axis"><div class="label"><b>I</b><span>推理机制</span></div><div class="vals"><span>演绎</span><span>归纳</span><span>溯因</span><span>类比</span><span>搜索</span><span>程序执行</span></div></div>
+      <div class="axis"><div class="label"><b>K</b><span>知识来源</span></div><div class="vals"><span>参数化记忆</span><span>非参数检索</span><span>知识图谱</span><span>工具 / 求解器</span><span>支持集</span></div></div>
+      <div class="axis"><div class="label"><b>V</b><span>验证方式</span></div><div class="vals"><span>过程检查</span><span>结果核验</span><span>引用支持度</span><span>校准 / 拒答</span><span>人工复核</span></div></div>
+      <div style="margin-top:13px;background:#fffdf8;border:1px solid #dfd6c3;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px">
+        <div style="background:#0b7773;color:#fff;border-radius:9px;padding:8px 11px;font-weight:700;font-size:14px;white-space:nowrap">VisionTrust</div>
+        <div style="font-size:13px;line-height:1.65;color:#637a73">R：视觉嵌入＋规则　I：原型相似度＋声明核验　K：支持集＋本地 BM25　V：置信度、类别一致性与越界拦截</div>
+      </div>
+    </div>
+    <div class="flowcard">
+      <div class="fc-head">TRUSTWORTHY VISUAL REASONING / 五步参考流程</div>
+      <div class="flow">
+        <div class="stepbox"><div class="n">1</div><div><b>感知与接地</b><small>从像素中提取对象、区域、属性与关系；给出不确定性</small></div></div>
+        <div class="stepbox"><div class="n">2</div><div><b>表示与分解</b><small>将问题化为符号、程序、自然语言子问题或潜变量</small></div></div>
+        <div class="stepbox"><div class="n">3</div><div><b>知识与证据获取</b><small>检索文档、查询图谱、调用工具；记录来源与时间</small></div></div>
+        <div class="stepbox"><div class="n">4</div><div><b>推理与生成</b><small>在图像与证据条件下求解；区分观察、推断与表达强度</small></div></div>
+        <div class="stepbox"><div class="n">5</div><div><b>验证、校准与处置</b><small>一致性检查、置信度阈值、拒答、改写或转人工</small></div></div>
+      </div>
+      <div style="border-top:1px solid rgba(218,225,203,.14);margin-top:9px;padding-top:10px;font-size:12px;color:#9fb4aa">审计对象：证据是否相关？结论是否被证据支持？是否超出系统适用范围？</div>
+    </div>
+  </div>
+</div>
+
+<div class="fig" id="fig3" style="display:none">
+  <div class="eyebrow">03 / VISIONTRUST ARCHITECTURE</div>
+  <div class="h">一个可在本机复现的 <em>证据闭环</em></div>
+  <p class="small">纯 Java 21 后端 + 原生 Web 前端 · 无 Maven / 无第三方 Java 依赖 · 无在线 API</p>
+  <div class="arch">
+    <div class="acol dark">
+      <div class="ah">FRONT END / 原生 WEB</div>
+      <h3>VisionTrust 工作台</h3>
+      <p>输入任务、查看视觉结论、发起声明核验；三个视图共享同一后端。</p>
+      <div class="item"><b>推理工作台</b><small>支持集 · 待检图 · 置信度 / PCA</small></div>
+      <div class="item"><b>方法演进图谱</b><small>四阶段 · 四维坐标</small></div>
+      <div class="item"><b>本地证据库</b><small>14 条证据 · 主张 · 出处</small></div>
+      <div class="nocloud" style="color:#c9d9cc;border-color:rgba(191,218,196,.35)">所有请求只发往 127.0.0.1</div>
+    </div>
+    <div class="mid">
+      <div class="midhead"><b>HTTP JSON API</b><span>STATE · PREDICT · UPLOAD · VERIFY · EVIDENCE</span></div>
+      <div class="midrow">
+        <div class="box2 visual"><h4>视觉推理 / ResNet12-lite</h4><p>3-way 5-shot 支持集 → 128 维嵌入 → MVC → PAU → 类原型 → 余弦 softmax（τ=10）</p></div>
+        <div class="arrow">→</div>
+        <div class="outputs"><div class="output good"><b>visual output</b>top-1 / 类别分布 / 置信度 / drift / PCA</div><div class="output"><b>可核查对象</b>支持集、类别名、概率向量</div></div>
+      </div>
+      <div class="flowarrow">↓</div>
+      <div class="midrow">
+        <div class="box2 retrieval"><h4>本地证据检索 / BM25</h4><p>14 条 JSON 文档；汉字二元组 + 英文小写词；返回 top-3 与归一化词面分数</p></div>
+        <div class="arrow">→</div>
+        <div class="outputs"><div class="output"><b>retrieved evidence</b>E01 · E11 · E10 … 标题 / 主张 / 出处</div></div>
+      </div>
+      <div class="flowarrow">↓</div>
+      <div class="midrow">
+        <div class="box2 verify"><h4>确定性声明核验 / 规则引擎</h4><p>范围词 → 类别一致性 → 置信度阈值 → top-1 间隔 → 检索命中；输出限定式有据陈述</p></div>
+        <div class="arrow">→</div>
+        <div class="outputs"><div class="output good"><b>证据支持 / 需谨慎</b>supported / caution</div><div class="output bad"><b>已拦截</b>blocked + 冲突或越界原因</div></div>
+      </div>
+      <div class="api">证据文件 data/evidence.json · 模型 models/*.bin · 数据 data/bloodmnist.npz · 上传图仅存内存</div>
+    </div>
+    <div class="acol">
+      <div class="ah">OUTPUT / 可审计结果</div>
+      <h3>把“为什么”</h3>
+      <p>做成用户可以检查的界面，而不是隐藏在后端的状态。</p>
+      <div class="item"><b>5 项核验明细</b><small>通过 / 警告 / 拦截，各有文字解释</small></div>
+      <div class="item"><b>3 条方法证据</b><small>标题、主张、解释、引用出处</small></div>
+      <div class="item"><b>有据陈述</b><small>只复述可核验的模型输出与边界声明</small></div>
+      <div class="item"><b>范围声明</b><small>不是医疗器械，不构成临床诊断</small></div>
+      <div style="border-top:1px solid #e4ddcf;margin-top:11px;padding-top:10px;font-size:12px;color:#8d9588;line-height:1.6">局限：BM25 仅为词面检索；核验规则可漏检复杂声明；未用于临床。</div>
+    </div>
+  </div>
+</div>
+</body></html>

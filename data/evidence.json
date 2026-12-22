@@ -1,0 +1,128 @@
+[
+  {
+    "id": "E01",
+    "title": "原型网络如何给出一个分类",
+    "claim": "在给定支持集下，原型网络用类内嵌入均值作为类原型，并以查询样本到原型的距离计算 softmax 分类分布。",
+    "text": "本系统的分类分数表示查询图像与支持集类原型的相对相似度，而不是经临床验证的诊断概率。支持集改变时，原型与分数都会改变。",
+    "citation": "Snell J, Swersky K, Zemel R. Prototypical Networks for Few-shot Learning. NeurIPS, 2017.",
+    "tags": ["原型", "支持集", "小样本", "相似度", "分类", "置信度", "视觉"],
+    "kind": "方法证据"
+  },
+  {
+    "id": "E02",
+    "title": "均值-方差校准与原型自适应更新的边界",
+    "claim": "均值-方差校准（MVC）用任务统计量收缩特征分布，原型自适应更新（PAU）用查询样本的软分配迭代修正原型。",
+    "text": "在本项目已保存的实验里，MVC+PAU 在新类干净协议上把本方案骨干的准确率从 85.29% 提升到 86.87%，但分布对齐正则没有稳定增益，说明部件收益依赖具体设置。",
+    "citation": "VisionTrust 实验记录（基于 FewShotMed 工程），results/results.json，2026.",
+    "tags": ["校准", "MVC", "PAU", "原型更新", "漂移", "实验", "置信度"],
+    "kind": "系统证据"
+  },
+  {
+    "id": "E03",
+    "title": "置信度不是正确率保证",
+    "claim": "现代神经网络的 softmax 输出常常过度自信，需要温度缩放或其它校准方法才能解释为接近经验正确率的概率。",
+    "text": "Guo 等发现网络深度、宽度与批归一化会改变校准误差；仅有高置信度并不能证明结论可靠，仍需校准评估、拒答机制与分布外测试。",
+    "citation": "Guo C, Pleiss G, Sun Y, Weinberger K Q. On Calibration of Modern Neural Networks. ICML, 2017.",
+    "tags": ["置信度", "校准", "温度缩放", "过度自信", "可靠性", "错误", "概率"],
+    "kind": "方法证据"
+  },
+  {
+    "id": "E04",
+    "title": "拒答与选择性预测",
+    "claim": "选择性分类允许模型在置信度不足时弃权，以覆盖率换取更高精度；拒答阈值必须在部署前根据风险设定。",
+    "text": "当 top-1 置信度偏低或 top-1 与 top-2 的间隔很小时，系统应把输出标记为“需复核/证据不足”，而不是生成确定性表述。",
+    "citation": "Geifman Y, El-Yaniv R. Selective Classification for Deep Neural Networks. NeurIPS, 2017.",
+    "tags": ["拒答", "弃权", "低置信度", "间隔", "复核", "选择性预测", "风险"],
+    "kind": "方法证据"
+  },
+  {
+    "id": "E05",
+    "title": "检索增强生成与引用忠实性",
+    "claim": "检索增强生成（RAG）先从外部语料检索证据，再把证据与问题一起交给生成器，以缓解参数化知识的陈旧与无依据生成。",
+    "text": "RAG 并不能自动保证忠实性：检索可能不相关，生成器也可能忽略或曲解证据。因此需要把检索命中、答案蕴含关系和引用支持率分别评估。",
+    "citation": "Lewis P, Perez E, Piktus A, et al. Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks. NeurIPS, 2020.",
+    "tags": ["检索增强", "RAG", "证据", "引用", "忠实性", "外部知识", "幻觉"],
+    "kind": "方法证据"
+  },
+  {
+    "id": "E06",
+    "title": "大模型幻觉的分类与来源",
+    "claim": "大模型幻觉可表现为与输入矛盾、与事实不符或缺乏可验证依据；数据、训练目标、解码与评测方式都可能诱发幻觉。",
+    "text": "综述工作通常区分输入冲突型、事实冲突型与无依据型输出。抑制幻觉需要从数据、推理阶段解码、外部检索和事后核验多处协同。",
+    "citation": "Huang L, Yu W, Ma W, et al. A Survey on Hallucination in Large Language Models: Principles, Taxonomy, Challenges, and Open Questions. ACM TOIS, 2025.",
+    "tags": ["大模型", "幻觉", "分类", "来源", "事实性", "评测", "抑制"],
+    "kind": "综述证据"
+  },
+  {
+    "id": "E07",
+    "title": "视觉语言模型中的物体幻觉",
+    "claim": "视觉语言模型可能在图像中并不存在某物体时生成该物体的描述，这种物体幻觉需要用负向/对抗式探测来评估。",
+    "text": "POPE 以二分类探测探询“图像中是否存在某物体”，揭示视觉语言模型的物体幻觉；实际部署还需关注关系幻觉、属性幻觉和计数错误。",
+    "citation": "Li Y, Du Y, Zhou K, et al. Evaluating Object Hallucination in Large Vision-Language Models. EMNLP, 2023.",
+    "tags": ["视觉语言", "物体幻觉", "POPE", "评测", "图像", "视觉", "计算机视觉"],
+    "kind": "综述证据"
+  },
+  {
+    "id": "E08",
+    "title": "带验证的链式核验",
+    "claim": "Chain-of-Verification 先生成回答，再针对回答中的事实点提出核验问题，依据独立证据修正回答，从而降低复制早期错误的概率。",
+    "text": "核验问题应尽量不依赖原始回答的措辞；对视觉结论，核验问题应对照图像本身或可追溯的支持集证据，而不是只让模型复述自己。",
+    "citation": "Dhuliawala S, Komeili M, Xu J, et al. Chain-of-Verification Reduces Hallucination in Large Language Models. ACL Findings, 2024.",
+    "tags": ["核验", "Chain-of-Verification", "声明", "修正", "事实点", "证据", "幻觉"],
+    "kind": "方法证据"
+  },
+  {
+    "id": "E09",
+    "title": "Self-RAG：按需检索与自我批评",
+    "claim": "Self-RAG 让模型学习反思 token，判断是否需要检索、检索内容是否相关以及生成是否受到证据支持。",
+    "text": "这表明“检索”不应是无条件的装饰，而应是由不确定性驱动的动作；同时，生成结果需要经过支持性判断才能进入最终答案。",
+    "citation": "Asai A, Wu Z, Wang Y, et al. Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection. ICLR, 2024.",
+    "tags": ["Self-RAG", "按需检索", "反思", "支持性", "不确定性", "证据", "检索"],
+    "kind": "方法证据"
+  },
+  {
+    "id": "E10",
+    "title": "BloodMNIST 数据与实验范围",
+    "claim": "MedMNIST v2 的 BloodMNIST 是 28×28 外周血细胞显微图像数据集，共 8 类，用于轻量级医学图像分类基准。",
+    "text": "本系统只使用该数据集的 8 类标签做研究性小样本分类演示，不提供白血病分型或任何临床诊断结论；脱离数据分布的输入不在能力范围内。",
+    "citation": "Yang J, Shi R, Wei D, et al. MedMNIST v2—A large-scale lightweight benchmark for 2D and 3D biomedical image classification. Scientific Data, 2023.",
+    "tags": ["BloodMNIST", "MedMNIST", "数据", "范围", "8类", "血细胞", "医学", "临床", "诊断"],
+    "kind": "数据证据"
+  },
+  {
+    "id": "E11",
+    "title": "小样本评测中的支持集依赖",
+    "claim": "小样本分类的准确率取决于类划分、每类支持样本数与采样随机性，必须报告多 episode 的均值与置信区间。",
+    "text": "本工程在新类 P1 上以 300 个 episode 报告 86.87%±0.65% 的 95% 置信区间；单次界面推理的置信度不能替代该总体指标。",
+    "citation": "VisionTrust 实验记录，results/main.csv；评测协议见 RUNBOOK.md，2026.",
+    "tags": ["小样本", "评测", "支持集", "置信区间", "episode", "准确率", "实验"],
+    "kind": "系统证据"
+  },
+  {
+    "id": "E12",
+    "title": "越界断言与适用范围声明",
+    "claim": "即使分类器在其训练分布内表现良好，也不能把多分类输出外推为疾病确诊、个体处方或超出标签集合的结论。",
+    "text": "声明中出现“确诊”“100% 肯定”“可直接用药”等表述时，系统应标记为超出证据范围并拦截，即使预测标签本身与声明一致。",
+    "citation": "Angelopoulos A N, Bates S. A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification. arXiv:2107.07511, 2021；结合本系统范围声明.",
+    "tags": ["越界", "确诊", "临床", "范围", "过度断言", "安全", "拦截", "不确定性"],
+    "kind": "治理证据"
+  },
+  {
+    "id": "E13",
+    "title": "知识图谱与神经符号推理",
+    "claim": "神经符号系统将神经网络的感知能力与符号系统的显式推理、可解释规则结合，以期在多跳推理中保持可追溯性。",
+    "text": "在视觉问答中，神经符号方法可以把推理过程分解为可执行程序；但其性能依赖符号表征的覆盖度与感知模块的准确性，错误会级联。",
+    "citation": "Yi K, Wu J, Gan C, et al. Neural-Symbolic VQA: Disentangling Reasoning from Vision and Language Understanding. NeurIPS, 2018.",
+    "tags": ["神经符号", "知识图谱", "符号推理", "多跳", "可解释", "视觉问答", "可追溯"],
+    "kind": "综述证据"
+  },
+  {
+    "id": "E14",
+    "title": "检索到的证据必须能支持声明",
+    "claim": "答案是否忠实应逐句检查是否有证据蕴含；检索分数高、文本相似并不等于逻辑支持。",
+    "text": "本系统把检索命中仅用于呈现可追溯的方法依据，并另行执行标签一致性、置信度阈值和越界词规则检查；未使用未经验证的大模型自由生成作为依据。",
+    "citation": "Gao T, Yen H, Yu J, Chen D. Enabling Large Language Models to Generate Text with Citations. EMNLP, 2023.",
+    "tags": ["证据", "忠实性", "引用", "声明", "支持", "逻辑", "检索"],
+    "kind": "方法证据"
+  }
+]

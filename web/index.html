@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisionTrust · 可信视觉推理工作台</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <button class="brand" data-view="workbench" aria-label="VisionTrust 首页">
+      <span class="brand-mark">
+        <svg viewBox="0 0 42 42" aria-hidden="true"><path d="M21 3 37 12v18L21 39 5 30V12L21 3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 15h4l4 13 4-13h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21" cy="21" r="16" fill="none" stroke="currentColor" stroke-width=".7" stroke-dasharray="2 4"/></svg>
+      </span>
+      <span class="brand-type"><b>VisionTrust</b><small>可信视觉推理实验室</small></span>
+    </button>
+
+    <div class="side-label">WORKSPACE / 工作区</div>
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-item active" data-view="workbench"><span>01</span>推理工作台<i>→</i></button>
+      <button class="nav-item" data-view="method"><span>02</span>方法演进图谱<i>→</i></button>
+      <button class="nav-item" data-view="evidence"><span>03</span>本地证据库<i>→</i></button>
+    </nav>
+
+    <div class="side-quote">
+      <div class="quote-mark">“</div>
+      <p>不是说得更多，<br>而是让每句话<br>都有出处。</p>
+      <small>VISIONTRUST PRINCIPLE 01</small>
+    </div>
+
+    <div class="side-foot">
+      <div class="live-row"><span class="live-dot"></span><span>LOCAL INFERENCE</span><b id="sideStatus">启动中</b></div>
+      <p>Java 21 · ResNet12 · BM25<br>所有推理在本机完成</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">TRUSTWORTHY VISION · COURSE PROJECT 2026</div>
+        <h1 id="pageTitle">可信视觉推理工作台</h1>
+      </div>
+      <div class="top-meta">
+        <span class="status-pill"><i></i><span id="datasetShort">BloodMNIST</span></span>
+        <span class="ghost-pill">不是医疗器械 · 仅供研究演示</span>
+      </div>
+    </header>
+
+    <!-- ================= WORKBENCH ================= -->
+    <section class="view active" id="view-workbench">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="hero-kicker">PERCEPTION <i>→</i> EVIDENCE <i>→</i> VERIFICATION</span>
+          <h2>让每一次视觉判断，<br>都留下<em>可核验</em>的证据。</h2>
+          <p>小样本原型分类 × 本地证据检索 × 声明级幻觉拦截</p>
+        </div>
+        <div class="hero-stats">
+          <div><strong>8</strong><span>血细胞类别<br>BloodMNIST</span></div>
+          <div><strong>86.87<small>%</small></strong><span>新类 5-shot<br>300 episodes</span></div>
+          <div><strong>0</strong><span>云端 API 依赖<br>本地可复现</span></div>
+        </div>
+      </div>
+
+      <div class="pipeline-strip" aria-label="推理流程">
+        <div class="pipeline-step active"><span>01</span><b>支持集</b><small>给定视觉参照</small></div>
+        <div class="pipeline-line"></div>
+        <div class="pipeline-step"><span>02</span><b>原型推理</b><small>相似度分类</small></div>
+        <div class="pipeline-line"></div>
+        <div class="pipeline-step"><span>03</span><b>证据检索</b><small>可追溯的方法出处</small></div>
+        <div class="pipeline-line"></div>
+        <div class="pipeline-step"><span>04</span><b>声明核验</b><small>一致性 · 校准 · 越界</small></div>
+      </div>
+
+      <div class="workbench-grid">
+        <!-- INPUT -->
+        <section class="panel input-panel">
+          <div class="panel-head">
+            <div><span class="section-no">01</span><h3>任务输入</h3></div>
+            <span class="panel-tag">INPUT</span>
+          </div>
+          <div class="model-row">
+            <label for="modelSelect">视觉骨干</label>
+            <select id="modelSelect" class="select"></select>
+          </div>
+          <div class="action-row">
+            <button id="demoBtn" class="btn btn-soft"><span class="btn-icon">◈</span>一键载入演示</button>
+            <button id="runBtn" class="btn btn-primary"><span>运行推理</span><b>→</b></button>
+          </div>
+
+          <div class="divider"></div>
+          <div class="field-head"><span>待检图像</span><small id="queryCount">0 / 6</small></div>
+          <div id="queryList" class="query-list"><div class="placeholder-line">载入演示任务，或上传本地图像</div></div>
+          <div class="upload-row">
+            <input type="file" id="fileInput" accept="image/*" multiple hidden>
+            <button id="uploadBtn" class="upload-btn"><span>＋</span>上传本地图像</button>
+            <small>PNG / JPG · 仅在本机内存处理</small>
+          </div>
+
+          <div class="divider"></div>
+          <div class="field-head"><span>支持集</span><small id="supportMeta">尚未选择</small></div>
+          <div id="supportList" class="support-list"><div class="placeholder-line">每类 5 张参照图像</div></div>
+
+          <details class="drawer" id="galleryDrawer">
+            <summary><span>从真实测试画廊调整样本</span><small>64 张 · 8 类</small></summary>
+            <div class="drawer-body">
+              <div class="seg" id="pickMode">
+                <button class="seg-btn active" data-mode="support">加入支持集</button>
+                <button class="seg-btn" data-mode="query">加入待检</button>
+              </div>
+              <div id="classFilter" class="chips"></div>
+              <div id="gallery" class="gallery"></div>
+            </div>
+          </details>
+
+          <details class="drawer" id="settingsDrawer">
+            <summary><span>校准与原型更新参数</span><small>ADVANCED</small></summary>
+            <div class="drawer-body settings-body">
+              <label class="check-row"><input type="checkbox" id="calibOn" checked><span>均值-方差校准 MVC</span></label>
+              <div class="range-row"><label>α 方差收缩</label><input type="range" id="alpha" min="0" max="1" step="0.1" value="0.4"><b id="alphaVal">0.4</b></div>
+              <div class="range-row"><label>β 均值收缩</label><input type="range" id="beta" min="0" max="1" step="0.1" value="0.3"><b id="betaVal">0.3</b></div>
+              <label class="check-row"><input type="checkbox" id="pauOn" checked><span>原型自适应更新 PAU</span></label>
+              <div class="range-row"><label>更新迭代</label><input type="range" id="pauIters" min="0" max="4" step="1" value="2"><b id="pauItersVal">2</b></div>
+            </div>
+          </details>
+        </section>
+
+        <!-- RESULT -->
+        <section class="panel result-panel">
+          <div class="panel-head">
+            <div><span class="section-no">02</span><h3>视觉推理</h3></div>
+            <span class="panel-tag" id="latency">WAITING</span>
+          </div>
+          <div id="resultEmpty" class="empty-result">
+            <div class="orbital">
+              <span class="orbit orbit-a"></span><span class="orbit orbit-b"></span>
+              <div class="orbital-core"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 39 15v18L24 42 9 33V15L24 6Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="5" fill="currentColor"/><path d="M24 11v5M24 32v5M12 17l4 2M32 29l4 2M12 31l4-2M32 19l4-2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+            </div>
+            <h4>等待一次可核验的推理</h4>
+            <p>载入演示任务后点击「运行推理」。<br>结果会同时给出类别、置信度与支持集依据。</p>
+            <div class="empty-steps"><span>① 支持集</span><i>→</i><span>② ResNet12 特征</span><i>→</i><span>③ 原型相似度</span></div>
+          </div>
+          <div id="resultContent" class="result-content hidden"></div>
+        </section>
+
+        <!-- VERIFY -->
+        <section class="panel verify-panel">
+          <div class="panel-head">
+            <div><span class="section-no">03</span><h3>可信核验</h3></div>
+            <span class="panel-tag coral">CLAIM CHECK</span>
+          </div>
+          <div id="verifyIdle" class="verify-idle">
+            <div class="idle-badge">VERIFY</div>
+            <h4>先有视觉结论，再谈声明真伪。</h4>
+            <p>核验器会比较你的文字声明与当前模型输出、置信度、类别间隔和适用范围，并检索本地方法证据。</p>
+            <div class="rule-list">
+              <span><i>01</i>类别是否一致</span>
+              <span><i>02</i>置信度是否足够</span>
+              <span><i>03</i>是否越界或绝对化</span>
+              <span><i>04</i>是否有可追溯出处</span>
+            </div>
+          </div>
+          <div id="verifyForm" class="verify-form hidden">
+            <label for="claimInput">待核验声明</label>
+            <div class="claim-context" id="claimContext"></div>
+            <textarea id="claimInput" maxlength="240" rows="3" placeholder="输入对当前图像的一句判断……"></textarea>
+            <div class="claim-presets" id="claimPresets"></div>
+            <button id="verifyBtn" class="btn btn-verify"><span>核验声明</span><b>⌕</b></button>
+            <p class="micro">核验 = 确定性规则 + 本地 BM25 检索；未调用在线大模型。</p>
+          </div>
+          <div id="verifyResult" class="verify-result hidden"></div>
+        </section>
+      </div>
+
+      <footer class="page-foot">
+        <span>VisionTrust 1.0 · 课程演示系统</span>
+        <span>BloodMNIST · 8 类 28×28 外周血细胞图像</span>
+        <span>系统输出不构成医学诊断</span>
+      </footer>
+    </section>
+
+    <!-- ================= METHOD ================= -->
+    <section class="view" id="view-method">
+      <div class="page-hero">
+        <div class="hero-kicker">MAINLINE B / SURVEY MAP</div>
+        <h2>从符号到证据：<em>四阶段</em>推理演进</h2>
+        <p>综述主线：符号推理 → 神经推理 → 大模型推理 → 检索增强与幻觉抑制。这里的每张卡片都对应论文中的一章。</p>
+      </div>
+      <div class="era-grid">
+        <article class="era-card"><div class="era-index">I</div><time>1956 — 1990s</time><h3>符号推理</h3><h4>Symbolic Reasoning</h4><p>以逻辑规则、搜索与知识表示为中心。优势是可解释、可组合；瓶颈是常识获取、规则覆盖与真实感知。</p><div class="era-tags"><span>Logic Theorist</span><span>STRIPS</span><span>专家系统</span><span>知识图谱</span></div></article>
+        <article class="era-card"><div class="era-index">II</div><time>1990s — 2010s</time><h3>神经推理</h3><h4>Neural &amp; Neuro-symbolic</h4><p>分布式表示让感知与模式推理端到端学习；图网络、关系推理与神经符号方法把显式结构重新带回网络。</p><div class="era-tags"><span>GNN</span><span>关系推理</span><span>NS-VQA</span><span>程序归纳</span></div></article>
+        <article class="era-card"><div class="era-index">III</div><time>2020s</time><h3>大模型推理</h3><h4>LLM Reasoning</h4><p>思维链、自洽采样、ReAct 与树搜索把推理显式写进上下文；但流畅的推理文本不等于忠实、可验证的推理过程。</p><div class="era-tags"><span>Chain-of-Thought</span><span>Self-Consistency</span><span>ReAct</span><span>ToT</span></div></article>
+        <article class="era-card highlighted"><div class="era-index">IV</div><time>2020s — NOW</time><h3>检索增强与幻觉抑制</h3><h4>RAG &amp; Faithfulness</h4><p>从参数记忆转向可更新、可引用的外部证据；Self-RAG、CoVe、校准与拒答共同构成可信生成的防线。</p><div class="era-tags"><span>RAG</span><span>Self-RAG</span><span>CoVe</span><span>Calibration</span></div></article>
+      </div>
+      <div class="taxonomy-grid">
+        <div class="tax-card"><span>坐标 01</span><h3>表示层</h3><p>离散符号 · 分布式向量 · 神经符号混合</p></div>
+        <div class="tax-card"><span>坐标 02</span><h3>推理机制</h3><p>演绎 · 归纳 · 溯因 · 类比 · 搜索</p></div>
+        <div class="tax-card"><span>坐标 03</span><h3>知识来源</h3><p>参数化记忆 · 非参数检索 · 工具与程序</p></div>
+        <div class="tax-card"><span>坐标 04</span><h3>验证方式</h3><p>过程核验 · 结果核验 · 人工复核</p></div>
+      </div>
+      <div class="map-note"><span>VisionTrust 的位置</span><p>感知端用小样本视觉分类，知识端用本地检索，验证端用透明规则检查类别一致性、置信度与越界断言。它是一个可审计的“小闭环”，不是通用视觉语言推理模型。</p></div>
+    </section>
+
+    <!-- ================= EVIDENCE ================= -->
+    <section class="view" id="view-evidence">
+      <div class="page-hero">
+        <div class="hero-kicker">LOCAL EVIDENCE BASE / BM25</div>
+        <h2>证据不是装饰，<em>要能追溯</em>。</h2>
+        <p>本地 JSON 证据库，共 <b id="evidenceCount">—</b> 条。每条包含主张、解释、出处与标签；界面只展示检索命中的方法证据，且明确标注词面分数不等于临床证据等级。</p>
+      </div>
+      <div id="evidenceGrid" class="evidence-grid"></div>
+    </section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

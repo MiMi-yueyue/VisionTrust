@@ -1,0 +1,11 @@
+out/
+logs/
+server.log
+server.err
+server.pid
+*.pyc
+__pycache__/
+node_modules/
+.tools/
+.DS_Store
+*.tmp
